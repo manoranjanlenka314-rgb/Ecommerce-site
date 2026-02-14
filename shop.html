@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MyShop - Shop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{margin:0;font-family:Arial;background:#f4f4f4}
+nav{background:#111;padding:15px;display:flex;justify-content:space-between;align-items:center}
+nav a{color:white;text-decoration:none;margin:0 15px}
+.logo{color:#00ffcc;font-size:22px;font-weight:bold}
+.contact{color:yellow}
+.container{padding:20px}
+.search{margin-bottom:15px}
+.products{display:flex;flex-wrap:wrap;gap:20px}
+.card{background:white;padding:15px;width:220px;text-align:center;border-radius:8px;transition:.3s}
+.card:hover{transform:scale(1.05)}
+.card img{width:100%;height:150px;object-fit:cover}
+button{background:#111;color:white;padding:8px;border:none;cursor:pointer}
+.cart{background:white;padding:15px;margin-top:30px}
+.login-box{display:none;position:fixed;top:30%;left:40%;background:white;padding:20px;border:2px solid black}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">MyShop</div>
+<div>
+<a href="index.html">Home</a>
+<a href="shop.html">Shop</a>
+<a href="info.html">About/Help</a>
+<a href="#" onclick="showLogin()">Login</a>
+</div>
+<div class="contact">📞 8637281326</div>
+</nav>
+
+<div class="container">
+
+<input class="search" type="text" id="search" placeholder="Search products..." onkeyup="filterProducts()">
+
+<select onchange="filterCategory(this.value)">
+<option value="all">All Categories</option>
+<option value="fashion">Fashion</option>
+<option value="electronics">Electronics</option>
+</select>
+
+<div class="products" id="productList"></div>
+
+<div class="cart">
+<h3>🛒 Cart Items</h3>
+<ul id="cartItems"></ul>
+<h4>Total: ₹<span id="total">0</span></h4>
+</div>
+
+</div>
+
+<div class="login-box" id="loginBox">
+<h3>Login</h3>
+<input type="text" placeholder="Username"><br><br>
+<input type="password" placeholder="Password"><br><br>
+<button onclick="hideLogin()">Login</button>
+</div>
+
+<script>
+let products=[
+{name:"T-Shirt",price:499,cat:"fashion",img:"https://picsum.photos/200?1"},
+{name:"Shoes",price:999,cat:"fashion",img:"https://picsum.photos/200?2"},
+{name:"Watch",price:1299,cat:"fashion",img:"https://picsum.photos/200?3"},
+{name:"Headphone",price:1999,cat:"electronics",img:"https://picsum.photos/200?4"},
+{name:"Phone",price:9999,cat:"electronics",img:"https://picsum.photos/200?5"}
+];
+
+let cart=[];
+
+function displayProducts(list){
+let html="";
+list.forEach((p,i)=>{
+html+=`<div class="card">
+<img src="${p.img}">
+<h4>${p.name}</h4>
+<p>₹${p.price}</p>
+<button onclick="addToCart(${i})">Add to Cart</button>
+</div>`;
+});
+document.getElementById("productList").innerHTML=html;
+}
+displayProducts(products);
+
+function addToCart(i){
+cart.push(products[i]);
+updateCart();
+}
+
+function updateCart(){
+let items="";
+let total=0;
+cart.forEach(p=>{
+items+=`<li>${p.name} - ₹${p.price}</li>`;
+total+=p.price;
+});
+document.getElementById("cartItems").innerHTML=items;
+document.getElementById("total").innerText=total;
+}
+
+function filterProducts(){
+let text=document.getElementById("search").value.toLowerCase();
+let filtered=products.filter(p=>p.name.toLowerCase().includes(text));
+displayProducts(filtered);
+}
+
+function filterCategory(cat){
+if(cat=="all") displayProducts(products);
+else displayProducts(products.filter(p=>p.cat==cat));
+}
+
+function showLogin(){document.getElementById("loginBox").style.display="block";}
+function hideLogin(){document.getElementById("loginBox").style.display="none";}
+</script>
+
+</body>
+</html>

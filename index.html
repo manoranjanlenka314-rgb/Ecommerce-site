@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MyShop - Home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{margin:0;font-family:Arial;background:#f4f4f4}
+nav{background:#111;padding:15px;display:flex;justify-content:space-between;align-items:center}
+nav a{color:white;text-decoration:none;margin:0 15px}
+.logo{color:#00ffcc;font-size:22px;font-weight:bold}
+.contact{color:yellow}
+.slider{width:100%;height:300px;overflow:hidden;position:relative}
+.slide{position:absolute;width:100%;height:100%;opacity:0;transition:1s}
+.slide img{width:100%;height:100%;object-fit:cover}
+.active{opacity:1}
+.hero{text-align:center;padding:40px}
+.btn{background:#111;color:white;padding:10px 20px;text-decoration:none}
+footer{background:#111;color:white;text-align:center;padding:15px;margin-top:40px}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">MyShop</div>
+<div>
+<a href="index.html">Home</a>
+<a href="shop.html">Shop</a>
+<a href="info.html">About/Help</a>
+</div>
+<div class="contact">📞 8637281326</div>
+</nav>
+
+<div class="slider">
+<div class="slide active"><img src="https://picsum.photos/1200/300?1"></div>
+<div class="slide"><img src="https://picsum.photos/1200/300?2"></div>
+<div class="slide"><img src="https://picsum.photos/1200/300?3"></div>
+</div>
+
+<div class="hero">
+<h1>Welcome to MyShop</h1>
+<p>Trending Products at Best Prices</p>
+<a class="btn" href="shop.html">Start Shopping</a>
+</div>
+
+<footer>
+Call / WhatsApp: 8637281326 | © 2026 MyShop
+</footer>
+
+<script>
+let slides=document.querySelectorAll(".slide");
+let index=0;
+setInterval(()=>{
+slides[index].classList.remove("active");
+index=(index+1)%slides.length;
+slides[index].classList.add("active");
+},3000);
+</script>
+
+</body>
+</html>
